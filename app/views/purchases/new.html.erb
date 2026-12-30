@@ -1,0 +1,18 @@
+<div class="container mt-3">
+  <h2>New Purchase</h2>
+  <%= form_with model: @purchase do |f| %>
+    <% @purchase.errors.full_messages.each do |m| %>
+      <div class="alert alert-danger"><%= m %></div>
+    <% end %>
+    <%= f.collection_select :supplier_id, Supplier.order(:name), :id, :name, { prompt: "Select supplier" }, class: "form-select mb-2" %>
+    <%= f.date_field :purchase_date, class: "form-control mb-3" %>
+    <%= f.fields_for :purchase_items do |i| %>
+      <div class="row mb-2">
+        <div class="col"><%= i.collection_select :product_id, Product.order(:name), :id, :name, { prompt: "Select product" }, class: "form-select" %></div>
+        <div class="col"><%= i.number_field :quantity, placeholder: "Qty", class: "form-control" %></div>
+        <div class="col"><%= i.number_field :unit_price, step: 0.01, placeholder: "Price", class: "form-control" %></div>
+      </div>
+    <% end %>
+    <%= f.submit "Save Purchase", class: "btn btn-primary" %>
+  <% end %>
+</div>

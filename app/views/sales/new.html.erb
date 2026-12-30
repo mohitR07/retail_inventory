@@ -1,0 +1,17 @@
+<div class="container mt-3">
+  <h2>New Bill</h2>
+  <%= form_with model: @sale do |f| %>
+    <% @sale.errors.full_messages.each do |m| %>
+      <div class="alert alert-danger"><%= m %></div>
+    <% end %>
+    <%= f.collection_select :customer_id, Customer.order(:name), :id, :name, { prompt: "Select customer" }, class: "form-select mb-2" %>
+    <%= f.date_field :sale_date, class: "form-control mb-3" %>
+    <%= f.fields_for :sale_items do |i| %>
+      <div class="row mb-2">
+        <div class="col"><%= i.collection_select :product_id, Product.order(:name), :id, :name, { prompt: "Select product" }, class: "form-select" %></div>
+        <div class="col"><%= i.number_field :quantity, placeholder: "Qty", class: "form-control" %></div>
+      </div>
+    <% end %>
+    <%= f.submit "Save Bill", class: "btn btn-primary" %>
+  <% end %>
+</div>

@@ -1,0 +1,10 @@
+<div class="container mt-3">
+  <h2>Purchases</h2>
+  <%= link_to "New Purchase", new_purchase_path, class: "btn btn-primary mb-2" %>
+  <table class="table">
+    <tr><th>Date</th><th>Supplier</th><th>Total</th><th></th></tr>
+    <% @purchases.each do |p| %>
+      <tr><td><%= p.purchase_date %></td><td><%= p.supplier.name %></td><td><%= p.total_amount %></td><td><%= link_to "View", p %></td></tr>
+    <% end %>
+  </table>
+</div>

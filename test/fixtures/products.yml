@@ -1,0 +1,19 @@
+# Read about fixtures at https://api.rubyonrails.org/classes/ActiveRecord/FixtureSet.html
+
+one:
+  name: MyString
+  sku: MyString
+  category: one
+  purchase_price: 9.99
+  selling_price: 9.99
+  stock_quantity: 1
+  reorder_level: 1
+
+two:
+  name: MyString
+  sku: MyString
+  category: two
+  purchase_price: 9.99
+  selling_price: 9.99
+  stock_quantity: 1
+  reorder_level: 1

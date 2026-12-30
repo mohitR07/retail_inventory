@@ -1,0 +1,19 @@
+<div class="container mt-3">
+  <h2>Dashboard</h2>
+  <div class="row mb-4">
+    <div class="col"><div class="card p-3">Total Sales<h3><%= @total_sales %></h3></div></div>
+    <div class="col"><div class="card p-3">Total Purchases<h3><%= @total_purchases %></h3></div></div>
+    <div class="col"><div class="card p-3">Products<h3><%= @product_count %></h3></div></div>
+  </div>
+  <h4>Daily Sales</h4>
+  <%= line_chart @daily_sales %>
+  <h4 class="mt-4">Top 5 Products</h4>
+  <%= column_chart @top_products %>
+  <h4 class="mt-4">Low Stock</h4>
+  <table class="table">
+    <tr><th>Product</th><th>Stock</th><th>Reorder Level</th></tr>
+    <% @low_stock.each do |p| %>
+      <tr class="table-warning"><td><%= p.name %></td><td><%= p.stock_quantity %></td><td><%= p.reorder_level %></td></tr>
+    <% end %>
+  </table>
+</div>

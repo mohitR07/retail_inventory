@@ -1,0 +1,10 @@
+<div class="container mt-3">
+  <h2>Sales</h2>
+  <%= link_to "New Bill", new_sale_path, class: "btn btn-primary mb-2" %>
+  <table class="table">
+    <tr><th>Date</th><th>Customer</th><th>Total</th><th></th></tr>
+    <% @sales.each do |s| %>
+      <tr><td><%= s.sale_date %></td><td><%= s.customer.name %></td><td><%= s.total_amount %></td><td><%= link_to "View", s %></td></tr>
+    <% end %>
+  </table>
+</div>

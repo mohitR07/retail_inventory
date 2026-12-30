@@ -1,0 +1,11 @@
+<div class="container mt-3">
+  <p class="text-success"><%= notice %></p>
+  <h2><%= @purchase.supplier.name %> (<%= @purchase.purchase_date %>)</h2>
+  <table class="table">
+    <tr><th>Product</th><th>Qty</th><th>Price</th></tr>
+    <% @purchase.purchase_items.each do |i| %>
+      <tr><td><%= i.product.name %></td><td><%= i.quantity %></td><td><%= i.unit_price %></td></tr>
+    <% end %>
+  </table>
+  <h4>Total: <%= @purchase.total_amount %></h4>
+</div>
